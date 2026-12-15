@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="it"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="revision" content="mxowqbx1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff">
+<meta name="revision" content="mxoxvnai"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff">
 <meta name="description" content="Disegna la pianta, arreda la casa in 3D e confronta i costi. Design and furnish your home in 3D.">
 <link rel="icon" href="./symbol.svg" type="image/svg+xml"><title>Dimoria</title>
 <style>body{margin:0}.arrival{display:grid;place-content:center;justify-items:center;min-height:100svh;gap:28px;background:white;color:#282422;font:16px Arial,sans-serif}.arrival img{width:118px}.arrival a{color:inherit}</style>
 </head><body><div id="root"><div class="arrival"><img src="./dimoria.svg" alt="Dimoria"><span id="progress"></span><noscript>JavaScript is required.</noscript></div></div>
 <script>
-const route=h=>/^#(draw$|edit=)/.test(h)?'drawing':/^#(tour$|(?:arco|luce|micro|paris|berlin|lisbon|milan|copenhagen|como)(-empty)?$|project=|shared=|arco=)/.test(h)?'studio':'home';
+const route=h=>/^#(draw$|edit=)/.test(h)?'drawing':/^#(tour$|(?:arco|luce|micro|paris|berlin|lisbon|milan|copenhagen|duplex|como)(-plan)?(-empty)?$|project=|shared=|arco=)/.test(h)?'studio':'home';
 const entry=route(location.hash)
 window.addEventListener('hashchange',()=>{if(entry!=='home'||route(location.hash)!=='home')location.reload()})
 window.addEventListener('pageshow',e=>{if(e.persisted&&route(location.hash)!==entry)location.reload()})
@@ -14,7 +14,8 @@ let en=false
 try{en=localStorage.getItem('dimoria-language')==='en'}catch{}
 const msg=document.getElementById('progress')
 msg.textContent=entry==='studio'?(en?'Opening studio…':'Apertura dello studio…'):''
-if(entry==='studio'&&window.WebGL2RenderingContext){
+window.requestGeometry=()=>{
+ if(window.dimoriaMeshes||!window.WebGL2RenderingContext)return
  const canvas=document.createElement('canvas')
  const gl=canvas.getContext('webgl2')
  if(gl){
@@ -22,8 +23,13 @@ if(entry==='studio'&&window.WebGL2RenderingContext){
    window.dimoriaMeshes=fetch('./mesh-c54e1f74e6886570.bin',{cache:'force-cache'}).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null)
  }
 }
-const style=document.createElement('link');style.rel='stylesheet';style.href='./'+entry+'.css?v=mxowqbx1';document.head.append(style)
-const app=document.createElement('script');app.src='./'+entry+'.js?v=mxowqbx1'
+if(entry==='studio'){
+ let drawing=location.hash.startsWith('#duplex')||/-plan(-empty)?$/.test(location.hash)
+ try{if(location.hash.startsWith('#project='))drawing=!!JSON.parse(localStorage.getItem('dimoria-v1-project-'+location.hash.slice(9)))?.otherLevel}catch{}
+ if(!drawing)window.requestGeometry()
+}
+const style=document.createElement('link');style.rel='stylesheet';style.href='./'+entry+'.css?v=mxoxvnai';document.head.append(style)
+const app=document.createElement('script');app.src='./'+entry+'.js?v=mxoxvnai'
 app.onerror=()=>{msg.innerHTML='<a href="./">Dimoria · '+(en?'Reload':'Riprova')+'</a>'}
 document.body.append(app)
 </script></body></html>
