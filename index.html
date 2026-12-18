@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="it"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="revision" content="mxtbgqtz"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff">
+<meta name="revision" content="mxtf0rqa"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff">
 <meta name="description" content="Disegna la pianta, arreda la casa in 3D e confronta i costi. Design and furnish your home in 3D.">
 <link rel="icon" href="./symbol.svg" type="image/svg+xml"><title>Dimoria</title>
 <style>body{margin:0}.arrival{display:grid;place-content:center;justify-items:center;min-height:100svh;gap:28px;background:white;color:#282422;font:16px Arial,sans-serif}.arrival img{width:118px}.arrival a{color:inherit}</style>
 </head><body><div id="root"><div class="arrival"><img src="./dimoria.svg" alt="Dimoria"><span id="progress"></span><noscript>JavaScript is required.</noscript></div></div>
 <script>
-const route=h=>/^#(draw$|edit=)/.test(h)?'drawing':/^#(tour$|(?:arco|luce|micro|paris|berlin|lisbon|milan|sonora|copenhagen|duplex|como)(-plan)?(-empty)?$|project=|shared=|arco=)/.test(h)?'studio':'home';
+const route=h=>/^#(draw$|edit=)/.test(h)?'drawing':/^#(tour$|(?:arco|luce|micro|paris|berlin|lisbon|atlante|milan|sonora|copenhagen|duplex|como)(-plan)?(-empty)?$|project=|shared=|arco=)/.test(h)?'studio':'home';
 const entry=route(location.hash)
 window.addEventListener('hashchange',()=>{if(entry!=='home'||route(location.hash)!=='home')location.reload()})
 window.addEventListener('pageshow',e=>{if(e.persisted&&route(location.hash)!==entry)location.reload()})
@@ -24,8 +24,8 @@ window.requestGeometry=()=>{
  }
 }
 // Request the UI before asking the graphics driver for a context.
-const style=document.createElement('link');style.rel='stylesheet';style.href='./'+entry+'.css?v=mxtbgqtz';document.head.append(style)
-const app=document.createElement('script');app.src='./'+entry+'.js?v=mxtbgqtz'
+const style=document.createElement('link');style.rel='stylesheet';style.href='./'+entry+'.css?v=mxtf0rqa';document.head.append(style)
+const app=document.createElement('script');app.src='./'+entry+'.js?v=mxtf0rqa'
 app.onerror=()=>{msg.innerHTML='<a href="./">Dimoria · '+(en?'Reload':'Riprova')+'</a>'}
 document.body.append(app)
 if(entry==='studio'){
@@ -46,7 +46,7 @@ if(entry==='studio'){
    warmed.add(target)
    for(const ext of ['js','css']){
      const asset=document.createElement('link')
-     asset.rel='prefetch';asset.href='./'+target+'.'+ext+'?v=mxtbgqtz'
+     asset.rel='prefetch';asset.href='./'+target+'.'+ext+'?v=mxtf0rqa'
      document.head.append(asset)
    }
  }
