@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="it"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="revision" content="mxtgh6o6"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff">
+<meta name="revision" content="mxtgtp3n"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff">
 <meta name="description" content="Disegna la pianta, arreda la casa in 3D e confronta i costi. Design and furnish your home in 3D.">
 <link rel="icon" href="./symbol.svg" type="image/svg+xml"><title>Dimoria</title>
 <style>body{margin:0}.arrival{display:grid;place-content:center;justify-items:center;min-height:100svh;gap:28px;background:white;color:#282422;font:16px Arial,sans-serif}.arrival img{width:118px}.arrival a{color:inherit}</style>
@@ -24,8 +24,8 @@ window.requestGeometry=()=>{
  }
 }
 // Request the UI before asking the graphics driver for a context.
-const style=document.createElement('link');style.rel='stylesheet';style.href='./'+entry+'.css?v=mxtgh6o6';document.head.append(style)
-const app=document.createElement('script');app.src='./'+entry+'.js?v=mxtgh6o6'
+const style=document.createElement('link');style.rel='stylesheet';style.href='./'+entry+'.css?v=mxtgtp3n';document.head.append(style)
+const app=document.createElement('script');app.src='./'+entry+'.js?v=mxtgtp3n'
 app.onerror=()=>{msg.innerHTML='<a href="./">Dimoria · '+(en?'Reload':'Riprova')+'</a>'}
 document.body.append(app)
 if(entry==='studio'){
@@ -46,7 +46,7 @@ if(entry==='studio'){
    warmed.add(target)
    for(const ext of ['js','css']){
      const asset=document.createElement('link')
-     asset.rel='prefetch';asset.href='./'+target+'.'+ext+'?v=mxtgh6o6'
+     asset.rel='prefetch';asset.href='./'+target+'.'+ext+'?v=mxtgtp3n'
      document.head.append(asset)
    }
  }
